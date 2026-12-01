@@ -1,16 +1,96 @@
-# React + Vite
+# AutoVentas GT | Sistema CRM
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sistema de gestión de relaciones con clientes (CRM) desarrollado para AutoVentas GT, S.A., orientado a centralizar la información comercial y administrar las operaciones relacionadas con clientes, prospectos, vehículos, cotizaciones y ventas.
 
-Currently, two official plugins are available:
+## Tecnologías utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Frontend:** React, Vite, JavaScript y CSS.
+- **Backend:** Node.js y Express.
+- **Base de datos:** PostgreSQL.
+- **Autenticación:** JSON Web Token (JWT).
+- **Reportes:** ExcelJS para la exportación de archivos `.xlsx`.
 
-## React Compiler
+## Funcionalidades principales
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El sistema incorpora módulos para la administración de clientes, seguimiento de prospectos, control del inventario de vehículos, elaboración de cotizaciones y registro de ventas a partir de propuestas aprobadas.
 
-## Expanding the Oxlint configuration
+También dispone de autenticación de usuarios, administración de cuentas, panel principal con indicadores comerciales, reportes de ventas con filtros por período y vendedor, y estadísticas sobre prospectos y vehículos vendidos.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Estructura del proyecto
+
+```text
+CRM_AutoVentas_GT/
+├── backend/
+│   ├── middleware/
+│   ├── routes/
+│   ├── db.js
+│   ├── server.js
+│   └── package.json
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   └── services/
+│   └── package.json
+└── .gitignore
+```
+
+## Requisitos de ejecución
+
+Se requiere tener instalados Node.js, npm y PostgreSQL, además de disponer de una base de datos compatible con la estructura del CRM.
+
+## Configuración del backend
+
+Desde la carpeta `backend`, instalar las dependencias:
+
+```powershell
+npm install
+```
+
+Crear un archivo `.env` con los valores correspondientes al entorno local:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=autoventas_gt
+DB_USER=postgres
+DB_PASSWORD=tu_contraseña_local
+```
+
+También deben configurarse las variables adicionales de autenticación requeridas por el servidor, incluido el secreto utilizado para firmar los tokens JWT.
+
+Iniciar el backend:
+
+```powershell
+node server.js
+```
+
+## Configuración del frontend
+
+Desde la carpeta `frontend`, instalar las dependencias:
+
+```powershell
+npm install
+```
+
+Iniciar el entorno de desarrollo:
+
+```powershell
+npm run dev
+```
+
+La interfaz estará disponible en la dirección local indicada por Vite, habitualmente es `http://localhost:5173`.
+
+## Base de datos
+
+El sistema utiliza PostgreSQL para almacenar la información de usuarios, clientes, prospectos, vehículos, cotizaciones, ventas e interacciones comerciales.
+
+La base de datos no se encuentra incluida en este repositorio. Su estructura y los datos necesarios para la ejecución del sistema se proporcionan por separado a los integrantes autorizados del proyecto.
+
+Para ejecutar la aplicación, es necesario disponer de una base de datos compatible y configurar las variables de entorno correspondientes en el backend. Los archivos que contienen credenciales de conexión no se publican en GitHub.
+
+## Estado del proyecto
+
+Producto Mínimo Viable (MVP) funcional, con operaciones comerciales integradas y funcionalidades complementarias de consulta, reportes y estadísticas.
