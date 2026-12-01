@@ -6,6 +6,9 @@ import {
     UserRoundSearch,
     CarFront,
     FileText,
+    BadgeDollarSign,
+    ChartColumnIncreasing,
+    ChartNoAxesCombined,
     Settings,
     LogOut
 } from 'lucide-react';
@@ -17,20 +20,63 @@ function Sidebar() {
     const { usuario, logout } = useAuth();
     const navigate = useNavigate();
 
+    // ==========================================
+    // CERRAR SESIÓN
+    // ==========================================
+
     const cerrarSesion = () => {
         logout();
         navigate('/login');
     };
 
+    // ==========================================
+    // ENLACES DEL MENÚ
+    // ==========================================
+
     const enlaces = [
-        { nombre: 'Panel principal', ruta: '/', icono: LayoutDashboard },
-        { nombre: 'Clientes', ruta: '/clientes', icono: Users },
-        { nombre: 'Prospectos', ruta: '/prospectos', icono: UserRoundSearch },
-        { nombre: 'Vehículos', ruta: '/vehiculos', icono: CarFront },
-        { nombre: 'Cotizaciones', ruta: '/cotizaciones', icono: FileText }
+        {
+            nombre: 'Panel principal',
+            ruta: '/',
+            icono: LayoutDashboard
+        },
+        {
+            nombre: 'Clientes',
+            ruta: '/clientes',
+            icono: Users
+        },
+        {
+            nombre: 'Prospectos',
+            ruta: '/prospectos',
+            icono: UserRoundSearch
+        },
+        {
+            nombre: 'Vehículos',
+            ruta: '/vehiculos',
+            icono: CarFront
+        },
+        {
+            nombre: 'Cotizaciones',
+            ruta: '/cotizaciones',
+            icono: FileText
+        },
+        {
+            nombre: 'Ventas',
+            ruta: '/ventas',
+            icono: BadgeDollarSign
+        },
+        {
+            nombre: 'Reportes',
+            ruta: '/reportes',
+            icono: ChartColumnIncreasing
+        },
+        {
+            nombre: 'Estadísticas',
+            ruta: '/estadisticas',
+            icono: ChartNoAxesCombined
+        }
     ];
 
-    // Mostrar Usuarios únicamente a los administradores
+    // Usuarios: solo visible para administradores.
     if (usuario?.rol === 'administrador') {
         enlaces.push({
             nombre: 'Usuarios',
@@ -58,15 +104,22 @@ function Sidebar() {
                 </div>
 
                 <div>
-                    <strong>{usuario?.nombre || 'Usuario'}</strong>
-                    <span>{usuario?.rol || 'Vendedor'}</span>
+                    <strong>
+                        {usuario?.nombre || 'Usuario'}
+                    </strong>
+
+                    <span>
+                        {usuario?.rol || 'Vendedor'}
+                    </span>
                 </div>
 
             </div>
 
             <nav className="sidebar-nav">
 
-                <span className="nav-title">MENÚ PRINCIPAL</span>
+                <span className="nav-title">
+                    MENÚ PRINCIPAL
+                </span>
 
                 {enlaces.map((enlace) => {
 
@@ -78,11 +131,16 @@ function Sidebar() {
                             to={enlace.ruta}
                             end={enlace.ruta === '/'}
                             className={({ isActive }) =>
-                                isActive ? 'nav-link active' : 'nav-link'
+                                isActive
+                                    ? 'nav-link active'
+                                    : 'nav-link'
                             }
                         >
                             <Icono size={20} />
-                            <span>{enlace.nombre}</span>
+
+                            <span>
+                                {enlace.nombre}
+                            </span>
                         </NavLink>
                     );
 
@@ -91,6 +149,7 @@ function Sidebar() {
             </nav>
 
             <button
+                type="button"
                 className="logout-button"
                 onClick={cerrarSesion}
             >

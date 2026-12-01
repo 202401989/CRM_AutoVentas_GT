@@ -4,8 +4,7 @@ import {
     Users,
     UserRoundSearch,
     CarFront,
-    FileText,
-    TrendingUp
+    FileText
 } from 'lucide-react';
 
 import Sidebar from '../components/Sidebar';
@@ -88,30 +87,47 @@ function Dashboard() {
 
             <main className="dashboard-main">
 
+                {/* Encabezado del panel */}
                 <header className="dashboard-header">
                     <div>
                         <h1>Panel principal</h1>
-                        <p>Bienvenido al sistema CRM AutoVentas GT.</p>
+                        <p>
+                            Bienvenido al sistema CRM AutoVentas GT.
+                        </p>
                     </div>
                 </header>
 
+                {/* Banner automotriz */}
                 <section className="dashboard-welcome">
-                    <div>
-                        <h2>¡Bienvenido a AutoVentas GT!</h2>
+
+                    <div className="dashboard-welcome-content">
+
+                        <span className="welcome-eyebrow">
+                            SISTEMA DE GESTIÓN COMERCIAL
+                        </span>
+
+                        <h2>
+                            Bienvenido a{' '}
+                            <span>AutoVentas GT</span>
+                        </h2>
 
                         <p>
-                            Administra tus clientes, prospectos,
-                            vehículos y cotizaciones desde un solo lugar.
+                            Cada vehículo representa una oportunidad.
+                            Cada gestión, un paso hacia una nueva venta.
                         </p>
+
                     </div>
 
-                    <TrendingUp size={45} />
                 </section>
 
+                {/* Mensaje de error */}
                 {error && (
-                    <p className="login-error">{error}</p>
+                    <p className="login-error" role="alert">
+                        {error}
+                    </p>
                 )}
 
+                {/* Indicadores principales */}
                 <section className="dashboard-cards">
 
                     {tarjetas.map((tarjeta) => {
@@ -120,7 +136,10 @@ function Dashboard() {
 
                         return (
 
-                            <div className="dashboard-card" key={tarjeta.titulo}>
+                            <div
+                                className="dashboard-card"
+                                key={tarjeta.titulo}
+                            >
 
                                 <div className="card-icon">
                                     <Icono size={26} />
@@ -130,7 +149,9 @@ function Dashboard() {
                                     <h3>{tarjeta.titulo}</h3>
 
                                     <strong>
-                                        {cargando ? '...' : tarjeta.cantidad}
+                                        {cargando
+                                            ? '...'
+                                            : tarjeta.cantidad}
                                     </strong>
 
                                     <p>{tarjeta.descripcion}</p>
@@ -144,6 +165,7 @@ function Dashboard() {
 
                 </section>
 
+                {/* Información general del CRM */}
                 <section className="dashboard-info">
 
                     <h2>CRM AutoVentas GT</h2>

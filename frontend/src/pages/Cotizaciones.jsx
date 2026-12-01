@@ -559,7 +559,9 @@ function Cotizaciones() {
 
                     <div className="clientes-listado">
 
-                        <h2>Listado de cotizaciones</h2>
+                        <h2 style={{ marginBottom: '22px' }}>
+                            Listado de cotizaciones
+                            </h2>
 
                         <div className="buscador-clientes">
                             <Search size={20} />

@@ -1,72 +1,163 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import {
+  CarFront,
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff
+} from 'lucide-react';
 
 function Login() {
-    const { login } = useAuth();
-    const navigate = useNavigate();
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-    const [correo, setCorreo] = useState('');
-    const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
-    const [cargando, setCargando] = useState(false);
+  const [correo, setCorreo] = useState('');
+  const [password, setPassword] = useState('');
+  const [mostrarPassword, setMostrarPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [cargando, setCargando] = useState(false);
 
-    const manejarLogin = async (e) => {
-        e.preventDefault();
-        setError('');
-        setCargando(true);
+  const manejarLogin = async (e) => {
+    e.preventDefault();
+    setError('');
+    setCargando(true);
 
-        try {
-            await login(correo, password);
-            navigate('/');
-        } catch (error) {
-            setError(
-                error.response?.data?.mensaje ||
-                'No fue posible iniciar sesión. Verifica tus credenciales.'
-            );
-        } finally {
-            setCargando(false);
-        }
-    };
+    try {
+      await login(correo, password);
+      navigate('/');
+    } catch (error) {
+      setError(
+        error.response?.data?.mensaje ||
+        'No fue posible iniciar sesión. Verifica tus credenciales.'
+      );
+    } finally {
+      setCargando(false);
+    }
+  };
 
-    return (
-        <div className="login-container">
-            <div className="login-card">
-                <h1>AutoVentas GT</h1>
-                <p>Sistema de gestión de ventas de vehículos</p>
+  return (
+    <main className="login-container">
 
-                <h2>Iniciar sesión</h2>
+      {/* Elementos decorativos */}
+      <div className="login-ambient login-ambient-left" aria-hidden="true" />
+      <div className="login-ambient login-ambient-right" aria-hidden="true" />
 
-                <form onSubmit={manejarLogin}>
-                    <label>Correo electrónico</label>
-                    <input
-                        type="email"
-                        placeholder="Ingresa tu correo"
-                        value={correo}
-                        onChange={(e) => setCorreo(e.target.value)}
-                        required
-                    />
+      <section className="login-shell">
 
-                    <label>Contraseña</label>
-                    <input
-                        type="password"
-                        placeholder="Ingresa tu contraseña"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
+        {/* Identidad del CRM */}
+        <header className="login-brand">
+          <div className="login-brand-icon">
+            <CarFront size={29} strokeWidth={1.8} />
+          </div>
 
-                    {error && <div className="login-error">{error}</div>}
+          <h1>
+            AutoVentas <span>GT</span>
+          </h1>
 
-                    <button type="submit" disabled={cargando}>
-                        {cargando ? 'Ingresando...' : 'Ingresar'}
-                    </button>
-                </form>
+          <p>GESTIÓN COMERCIAL AUTOMOTRIZ</p>
+        </header>
 
-                <footer>© 2026 AutoVentas GT, S.A.</footer>
+        {/* Formulario */}
+        <div className="login-card">
+
+          <div className="login-card-accent" />
+
+          <span className="login-eyebrow">
+            ACCESO A LA PLATAFORMA
+          </span>
+
+          <h2>Bienvenido de nuevo</h2>
+
+          <p className="login-subtitle">
+            Ingresa tus credenciales para continuar.
+          </p>
+
+          <form onSubmit={manejarLogin}>
+
+            <label htmlFor="login-correo">
+              Correo electrónico
+            </label>
+
+            <div className="login-input-wrap">
+              <Mail size={18} aria-hidden="true" />
+
+              <input
+                id="login-correo"
+                type="email"
+                placeholder="tu@correo.com"
+                autoComplete="username"
+                value={correo}
+                onChange={(e) => setCorreo(e.target.value)}
+                required
+              />
             </div>
+
+            <label htmlFor="login-password">
+              Contraseña
+            </label>
+
+            <div className="login-input-wrap">
+              <LockKeyhole size={18} aria-hidden="true" />
+
+              <input
+                id="login-password"
+                type={mostrarPassword ? 'text' : 'password'}
+                placeholder="Ingresa tu contraseña"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+
+              <button
+                className="login-password-toggle"
+                type="button"
+                onClick={() => setMostrarPassword(!mostrarPassword)}
+                aria-label={
+                  mostrarPassword
+                    ? 'Ocultar contraseña'
+                    : 'Mostrar contraseña'
+                }
+                aria-pressed={mostrarPassword}
+              >
+                {mostrarPassword
+                  ? <EyeOff size={18} />
+                  : <Eye size={18} />
+                }
+              </button>
+            </div>
+
+            {error && (
+              <div className="login-error" role="alert">
+                {error}
+              </div>
+            )}
+
+            <button
+              className="login-submit"
+              type="submit"
+              disabled={cargando}
+            >
+              {cargando ? 'Ingresando...' : 'Iniciar sesión'}
+            </button>
+
+          </form>
+
+          <p className="login-card-note">
+            Acceso exclusivo para personal autorizado
+          </p>
+
         </div>
-    );
+
+        <footer className="login-footer">
+          © 2026 AutoVentas GT, S.A. · Sistema CRM
+        </footer>
+
+      </section>
+    </main>
+  );
 }
 
 export default Login;

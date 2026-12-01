@@ -486,7 +486,9 @@ function Clientes() {
                     <div className="clientes-listado-header">
 
                         <div>
-                            <h2>Listado de clientes</h2>
+                            <h2 style={{ marginBottom: '22px' }}>
+                                Listado de clientes
+                                </h2>
                             <p>Consulta y administra tus clientes registrados.</p>
                         </div>
 

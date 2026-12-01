@@ -239,7 +239,9 @@ function Vehiculos() {
 
                 <section className="clientes-listado">
 
-                    <h2>Inventario de vehículos</h2>
+                    <h2 style={{ marginBottom: '22px' }}>
+                        Inventario de vehículos
+                        </h2>
 
                     <div className="buscador-clientes">
                         <Search size={20} />

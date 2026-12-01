@@ -453,7 +453,9 @@ function Prospectos() {
                     <div className="clientes-listado-header">
 
                         <div>
-                            <h2>Listado de prospectos</h2>
+                            <h2 style={{ marginBottom: '22px' }}>
+                                Listado de prospectos
+                                </h2>
                             <p>
                                 Consulta y administra los prospectos registrados.
                             </p>

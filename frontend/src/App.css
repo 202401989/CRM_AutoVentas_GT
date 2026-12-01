@@ -1210,3 +1210,530 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================
+   BOTÓN SUPERIOR DE CERRAR SESIÓN
+========================================== */
+
+.dashboard-layout {
+  position: relative;
+}
+
+.logout-button {
+  position: absolute;
+  top: 35px;
+  right: 35px;
+  z-index: 10;
+
+  margin-top: 0;
+  padding: 11px 19px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: auto;
+
+  background: #01060d;
+  color: #ffffff;
+
+  border: 1px solid #344563;
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+
+  transition: background 0.2s, transform 0.2s;
+}
+
+.logout-button:hover {
+  background: #2563eb;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.logout-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.dashboard-header,
+.encabezado-pagina {
+  padding-right: 175px;
+}
+
+@media (max-width: 700px) {
+  .logout-button {
+    top: 16px;
+    right: 16px;
+    padding: 10px 14px;
+  }
+
+  .dashboard-header,
+  .encabezado-pagina {
+    padding-right: 0;
+  }
+
+  .dashboard-main {
+    padding-top: 22px;
+  }
+
+  .sidebar {
+    padding-top: 72px;
+  }
+}
+
+/* ==========================================
+   BANNER AUTOMOTRIZ DEL DASHBOARD
+========================================== */
+
+.dashboard-welcome {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 225px;
+  padding: 35px 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  overflow: hidden;
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 13, 23, 0.06) 0%,
+      rgba(10, 16, 28, 0.46) 37%,
+      rgba(10, 16, 28, 0.94) 71%,
+      #0b1220 100%
+    ),
+    url('/auto-dashboard.png') center 46% / cover no-repeat;
+
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.13);
+}
+
+.dashboard-welcome-content {
+  width: 52%;
+  max-width: 590px;
+  margin-left: auto;
+}
+
+.welcome-eyebrow {
+  display: block;
+  margin-bottom: 13px;
+
+  color: #93bdff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.dashboard-welcome h2 {
+  margin-bottom: 13px;
+
+  color: #ffffff;
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.dashboard-welcome h2 span {
+  color: #72aaff;
+}
+
+.dashboard-welcome p {
+  max-width: 480px;
+  margin: 0;
+
+  color: #d2dbea;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+  .dashboard-welcome {
+    min-height: 240px;
+    padding: 30px;
+
+    background-position: 35% center;
+  }
+
+  .dashboard-welcome-content {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .dashboard-welcome::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: rgba(8, 13, 23, 0.45);
+  }
+}
+
+
+/* ==========================================
+   TABLAS - ESTILO LIMPIO Y PROFESIONAL
+========================================== */
+
+.tabla-clientes {
+  width: 100%;
+  margin-top: 16px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  background: #ffffff;
+}
+
+/* Encabezados */
+
+.tabla-clientes thead th {
+  padding: 16px 15px;
+
+  background: #f4f6fa;
+  color: #334155;
+
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.1px;
+
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Esquinas del encabezado */
+
+.tabla-clientes thead th:first-child {
+  border-radius: 8px 0 0 0;
+}
+
+.tabla-clientes thead th:last-child {
+  border-radius: 0 8px 0 0;
+}
+
+/* Filas */
+
+.tabla-clientes tbody td {
+  padding: 17px 15px;
+
+  color: #475569;
+  font-size: 13px;
+
+  border-bottom: 1px solid #edf0f5;
+}
+
+/* Interacción */
+
+.tabla-clientes tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.tabla-clientes tbody tr:hover {
+  background: #f8faff;
+}
+
+.tabla-clientes tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* ==========================================
+   TÍTULOS
+========================================== */
+
+/* Títulos de formularios y listados */
+
+.clientes-formulario > h2,
+.clientes-titulo h2,
+.clientes-listado > h2,
+.clientes-listado-header h2 {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #0f172a;
+    margin-top: 0;
+}
+
+.clientes-formulario > h2,
+.clientes-listado > h2 {
+    margin-bottom: 25px;
+}
+
+.clientes-titulo h2,
+.clientes-listado-header h2 {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   MÓDULO DE VENTAS
+========================================== */
+
+.ventas-descripcion {
+    color: #64748b;
+    font-size: 14px;
+    margin: -8px 0 24px;
+    line-height: 1.6;
+}
+
+.ventas-detalle {
+    margin: 24px 0;
+    padding: 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.ventas-detalle-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: #2563eb;
+    font-size: 15px;
+}
+
+.ventas-detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ventas-detalle-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.ventas-detalle-grid span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.ventas-detalle-grid strong {
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.ventas-detalle-grid > div:last-child strong {
+    color: #2563eb;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ventas-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ventas-aviso {
+    margin-top: 20px;
+    padding: 13px 16px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    color: #475569;
+    font-size: 13px;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 900px) {
+    .ventas-detalle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ventas-detalle {
+        padding: 18px;
+    }
+
+    .ventas-detalle-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ventas-formulario form > .formulario-grid:first-child {
+    margin-bottom: 26px;
+}
+
+.ventas-formulario .campo label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   REPORTES DE VENTAS
+========================================== */
+
+.reporte-validacion {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #b91c1c;
+}
+
+.clientes-formulario .acciones-formulario {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* ==========================================
+   ESTADÍSTICAS COMERCIALES
+========================================== */
+
+.estadisticas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.estadisticas-tarjeta {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 30px;
+    min-width: 0;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
+}
+
+.estadisticas-encabezado {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.estadisticas-encabezado > svg {
+    flex-shrink: 0;
+    color: #2563eb;
+    margin-top: 3px;
+}
+
+.estadisticas-encabezado h2 {
+    margin: 0 0 8px;
+    color: #0f172a;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.estadisticas-encabezado p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.estadisticas-barras {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.estadisticas-fila {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.estadisticas-etiqueta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #334155;
+    font-size: 14px;
+}
+
+.estadisticas-etiqueta strong {
+    color: #0f172a;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.estadisticas-pista {
+    width: 100%;
+    height: 12px;
+    background: #e9eef6;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.estadisticas-barra {
+    height: 100%;
+    min-width: 0;
+    background: #2563eb;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.estadisticas-barra.modelo {
+    background: #0f766e;
+}
+
+.estadisticas-nota {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 30px 0 0;
+}
+
+.estadisticas-vacio {
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+    padding: 44px 10px;
+}
+
+.estadisticas-error {
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.estadisticas-acciones {
+    margin-top: 24px;
+}
+
+@media (max-width: 1100px) {
+    .estadisticas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .estadisticas-tarjeta {
+        padding: 22px;
+    }
+
+    .estadisticas-encabezado h2 {
+        font-size: 19px;
+    }
+}

@@ -480,7 +480,9 @@ function Usuarios() {
                     <div className="clientes-listado-header">
 
                         <div>
-                            <h2>Listado de usuarios</h2>
+                            <h2 style={{ marginBottom: '22px' }}>
+                                Listado de usuarios
+                                </h2>
                             <p>Consulta y administra las cuentas registradas.</p>
                         </div>
 

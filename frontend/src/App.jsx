@@ -1,6 +1,14 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from 'react-router-dom';
 
-import { AuthProvider, useAuth } from './context/AuthContext';
+import {
+    AuthProvider,
+    useAuth
+} from './context/AuthContext';
 
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
@@ -8,9 +16,15 @@ import Clientes from './pages/Clientes';
 import Prospectos from './pages/Prospectos';
 import Vehiculos from './pages/Vehiculos';
 import Cotizaciones from './pages/Cotizaciones';
+import Ventas from './pages/Ventas';
+import Reportes from './pages/Reportes';
+import Estadisticas from './pages/Estadisticas';
 import Usuarios from './pages/Usuarios';
 
-// Protección de rutas privadas
+// ==========================================
+// RUTAS PRIVADAS
+// ==========================================
+
 const RutaProtegida = ({ children }) => {
     const { autenticado } = useAuth();
 
@@ -21,7 +35,10 @@ const RutaProtegida = ({ children }) => {
     return children;
 };
 
-// Protección de la pantalla de login
+// ==========================================
+// RUTA PÚBLICA DE LOGIN
+// ==========================================
+
 const RutaPublica = ({ children }) => {
     const { autenticado } = useAuth();
 
@@ -31,6 +48,10 @@ const RutaPublica = ({ children }) => {
 
     return children;
 };
+
+// ==========================================
+// RUTAS DEL CRM
+// ==========================================
 
 function App() {
     return (
@@ -93,6 +114,33 @@ function App() {
                     />
 
                     <Route
+                        path="/ventas"
+                        element={
+                            <RutaProtegida>
+                                <Ventas />
+                            </RutaProtegida>
+                        }
+                    />
+
+                    <Route
+                        path="/reportes"
+                        element={
+                            <RutaProtegida>
+                                <Reportes />
+                            </RutaProtegida>
+                        }
+                    />
+
+                    <Route
+                        path="/estadisticas"
+                        element={
+                            <RutaProtegida>
+                                <Estadisticas />
+                            </RutaProtegida>
+                        }
+                    />
+
+                    <Route
                         path="/usuarios"
                         element={
                             <RutaProtegida>
@@ -103,7 +151,9 @@ function App() {
 
                     <Route
                         path="*"
-                        element={<Navigate to="/" replace />}
+                        element={
+                            <Navigate to="/" replace />
+                        }
                     />
 
                 </Routes>

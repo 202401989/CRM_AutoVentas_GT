@@ -1,7 +1,9 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
+
 const pool = require('./db');
+
 const usuariosRoutes = require('./routes/usuarios');
 const authRoutes = require('./routes/auth');
 const clientesRoutes = require('./routes/clientes');
@@ -10,26 +12,52 @@ const vehiculosRoutes = require('./routes/vehiculos');
 const cotizacionesRoutes = require('./routes/cotizaciones');
 const dashboardRoutes = require('./routes/dashboard');
 const interaccionesRoutes = require('./routes/interacciones');
-
+const ventasRoutes = require('./routes/ventas');
 
 const app = express();
 
-// Configuración de Express
+// ==========================================
+// CONFIGURACIÓN DE EXPRESS
+// ==========================================
+
 app.use(cors());
 app.use(express.json());
 
-// Rutas del módulo de usuarios
+// ==========================================
+// RUTAS DE LA API
+// ==========================================
+
+// Gestión de usuarios
 app.use('/api/usuarios', usuariosRoutes);
 
-// Rutas del módulo de autenticación
+// Autenticación
 app.use('/api/auth', authRoutes);
+
+// Gestión de clientes
 app.use('/api/clientes', clientesRoutes);
+
+// Gestión de prospectos
 app.use('/api/prospectos', prospectosRoutes);
+
+// Inventario de vehículos
 app.use('/api/vehiculos', vehiculosRoutes);
+
+// Gestión de cotizaciones
 app.use('/api/cotizaciones', cotizacionesRoutes);
+
+// Panel principal
 app.use('/api/dashboard', dashboardRoutes);
+
+// Interacciones con clientes
 app.use('/api/interacciones', interaccionesRoutes);
-// Ruta principal para comprobar el servidor
+
+// Registro y consulta de ventas
+app.use('/api/ventas', ventasRoutes);
+
+// ==========================================
+// RUTA PRINCIPAL
+// ==========================================
+
 app.get('/', (req, res) => {
     res.json({
         mensaje: 'Bienvenido al CRM AutoVentas GT',
@@ -37,7 +65,10 @@ app.get('/', (req, res) => {
     });
 });
 
-// Ruta para comprobar la conexión con PostgreSQL
+// ==========================================
+// VERIFICAR CONEXIÓN CON POSTGRESQL
+// ==========================================
+
 app.get('/api/test-db', async (req, res) => {
     try {
         const resultado = await pool.query('SELECT NOW()');
@@ -56,10 +87,14 @@ app.get('/api/test-db', async (req, res) => {
     }
 });
 
-// Configuración del puerto
+// ==========================================
+// INICIAR SERVIDOR
+// ==========================================
+
 const PORT = process.env.PORT || 3000;
 
-// Iniciar servidor
 app.listen(PORT, () => {
-    console.log(`Servidor CRM ejecutándose en http://localhost:${PORT}`);
+    console.log(
+        `Servidor CRM ejecutándose en http://localhost:${PORT}`
+    );
 });
