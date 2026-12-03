@@ -61,8 +61,10 @@ DB_PASSWORD=tu_contraseña_local
 
 También deben configurarse las variables adicionales de autenticación requeridas por el servidor, incluido el secreto utilizado para firmar los tokens JWT.
 
+```
 PORT=3000
 JWT_SECRET=coloca_aqui_una_clave_secreta_segura
+```
 
 Iniciar el backend:
 
