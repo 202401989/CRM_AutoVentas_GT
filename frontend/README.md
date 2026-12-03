@@ -59,7 +59,7 @@ DB_USER=postgres
 DB_PASSWORD=tu_contraseña_local
 ```
 
-También deben configurarse las variables adicionales de autenticación requeridas por el servidor, incluido el secreto utilizado para firmar los tokens JWT.
+Adicionalmente, en el mismo archivo .env, también deben configurarse el puerto del servidor y la clave secreta utilizada para la autenticación mediante JWT:
 
 ```
 PORT=3000
