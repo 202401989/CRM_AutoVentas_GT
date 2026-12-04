@@ -96,6 +96,24 @@ La base de datos no se encuentra incluida en este repositorio. Su estructura y l
 
 Para ejecutar la aplicación, es necesario disponer de una base de datos compatible y configurar las variables de entorno correspondientes en el backend. Los archivos que contienen credenciales de conexión no se publican en GitHub.
 
+El paquete de entrega incluye el archivo autoventas_gt.backup, ubicado en la carpeta Base_de_Datos. Este respaldo contiene la estructura de la base de datos y los registros utilizados durante las pruebas funcionales del sistema.
+
+## Restauración de la base de datos
+
+1. Abrir pgAdmin y establecer conexión con el servidor PostgreSQL.
+2. Crear una base de datos denominada autoventas_gt.
+3. Hacer click derecho sobre la base de datos creada y seleccionar Restore.
+4. Seleccionar el archivo autoventas_gt.backup, ubicado en la carpeta Base_de_Datos.
+5. Ejecutar la restauración y verificar que las tablas se encuentren disponibles dentro del esquema public.
+
+Una vez restaurada la base de datos, configurar el archivo .env del backend con los parámetros de conexión correspondientes al entorno local, siguiendo las instrucciones indicadas anteriormente.
+
+## Credenciales de acceso
+
+Las credenciales necesarias para ingresar al CRM se encuentran en el archivo Credenciales_de_Acceso.txt, incluido en la carpeta Base_de_Datos. Este documento contiene la información de las cuentas habilitadas para la evaluación del sistema.
+
+Por motivos de seguridad, los archivos con credenciales de acceso y el respaldo de PostgreSQL se proporcionan únicamente dentro del paquete de entrega y no se encuentran publicados en el repositorio de GitHub.
+
 ## Estado del proyecto
 
 Producto Mínimo Viable (MVP) funcional, con operaciones comerciales integradas y funcionalidades complementarias de consulta, reportes y estadísticas.
